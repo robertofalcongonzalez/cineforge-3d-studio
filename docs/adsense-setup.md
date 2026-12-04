@@ -2,9 +2,10 @@
 
 ## Especificación y plan previo
 
-Cuenta creada por su titular. El sitio registrado en AdSense es
+Cuenta existente seleccionada por su titular. El sitio registrado en AdSense es
 robertofalcongonzalez.github.io. La aplicación está en /cineforge-3d-studio/,
-pero la raíz del dominio y /ads.txt devuelven 404.
+La raíz del dominio y /ads.txt ya están publicados. El titular ha cambiado a
+su cuenta existente: actualizar metadatos y ads.txt, publicar y verificar de nuevo.
 
 1. Publicar la metaetiqueta oficial en el estudio.
 2. Preparar en sites/adsense-root una raíz estática mínima que enlace al estudio,
@@ -15,23 +16,23 @@ pero la raíz del dominio y /ads.txt devuelven 404.
 5. Solicitar revisión si la interfaz lo permite. Los datos de pagos y aceptación
    de condiciones pertenecen al titular y requieren intervención del usuario.
 
-Identificador público de editor: ca-pub-7746617332117880. No es una API key.
+Identificador público de editor vigente: ca-pub-4434840104092492. No es una API key.
 No añadir scripts publicitarios al editor BYOK durante la verificación.
 La activación posterior del anuncio requiere resolver el aislamiento de las
 claves y cumplir las condiciones del proveedor. No se promete aprobación.
 
 ## Resultado
 
-Propiedad verificada por Google mediante metaetiqueta el 4 de diciembre de 2026.
-Revisión solicitada: AdSense muestra «Preparando el sitio» y «Se solicitó la revisión».
+La verificación y revisión iniciales pertenecían a la cuenta sustituida.
+Pendiente de repetirlas desde la cuenta existente seleccionada por el titular.
 
 - Raíz pública y ads.txt publicados en https://robertofalcongonzalez.github.io/;
   ambos responden HTTP 200 y contienen los identificadores oficiales.
 - Página raíz inspeccionada visualmente; enlaza al estudio y al código público.
 - Build del estudio y comprobación del artefacto de Pages correctos.
-- AdSense confirma «Gracias por conectar el sitio».
+- Sitio añadido a la cuenta existente; pendiente de verificar la nueva metaetiqueta.
 - Datos de pagos enviados por el titular; AdSense confirma «Tenemos su información»
-  y «Completó todos los pasos». No se almacenan datos personales de pagos aquí.
+  en la cuenta existente. No se almacenan datos personales de pagos aquí.
 - Pendiente de Google: revisión y aprobación del sitio.
 
 La integración de anuncios de pago aún no está activa. Solo se han publicado
@@ -40,13 +41,14 @@ ni activado anuncios automáticos. Antes de servir anuncios, aislar su ejecució
 del almacenamiento de claves BYOK y configurar los requisitos de privacidad
 y consentimiento aplicables.
 
-## Unidad creada y siguiente decisión
+## Unidad anterior y siguiente decisión
 
 - Nombre: CineForge - banner discreto.
 - Tipo: anuncio gráfico de tamaño fijo, 320 × 50 píxeles.
-- ID público del bloque: 9269577126.
+- ID público del bloque anterior: 9269577126, pertenece a la cuenta sustituida
+  y no debe utilizarse con la cuenta vigente.
 - Creación confirmada en el generador de código y en la lista de unidades.
-- Anuncios automáticos: desactivados según el panel del sitio.
+- No se publica código de anuncios ni se activan anuncios automáticos.
 
 No insertar todavía el código generado: `src/ai-client.js` guarda la configuración
 BYOK en `localStorage` bajo `cineforge.byok.v1`. La portada y el editor actuales
@@ -57,9 +59,8 @@ Decisión del titular: opción C, conservar el bloque creado y esperar la aproba
 de Google antes de cambiar el alojamiento o integrar publicidad. Antes de cargar publicidad en el origen actual, deben
 retirarse de él las claves guardadas mediante una migración controlada.
 
-Última comprobación: el panel sigue en «Preparando el sitio». El estado de ads.txt
-todavía figura como «No encontrado», aunque el archivo público responde HTTP 200;
-no se presupone que Google lo haya rastreado ni aceptado todavía.
+La nueva cuenta mostraba «Requiere revisión» al añadir el sitio. Actualizar
+ads.txt al editor vigente; no se presupone que Google lo haya rastreado todavía.
 
 Después: preparar política de privacidad y consentimiento según la configuración
 final, colocar el bloque separado de los controles y comprobar su presentación.
