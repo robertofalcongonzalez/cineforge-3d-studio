@@ -104,4 +104,4 @@ Follow the creator's videos and updates on [YouTube](https://www.youtube.com/cha
 
 CineForge es un estudio de previsualización y dirección 3D en el navegador. El Modo Demo permite reproducir y editar la escena de Lucas y Pedro sin clave; el Modo Estudio BYOK genera personajes, objetos y escenas mediante tu API de OpenAI, Gemini o Claude. El motor interpreta JSON validado, permite editar el timeline y exporta proyectos, skills para Codex, fotogramas PNG y vídeo WebM sin audio.
 
-Consulta las [especificaciones](./SPEC.md) y la [documentación del despliegue](./PUBLIC-LAUNCH-PHASE-3.md) para más detalles técnicos.
+Consulta el [contrato de escenas](./src/contract.js), los [esquemas de IA](./src/ai-contract.js) y el [workflow de despliegue](./.github/workflows/deploy.yml) para más detalles técnicos.
