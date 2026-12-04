@@ -1,0 +1,525 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CineForge-ThreeJS-v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "engine",
+    "sceneId",
+    "sceneTitle",
+    "environment",
+    "totalDuration",
+    "cameraDirector",
+    "actingTimeline"
+  ],
+  "properties": {
+    "engine": {
+      "type": "string",
+      "const": "CineForge-ThreeJS-v1"
+    },
+    "sceneId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20000
+    },
+    "sceneTitle": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20000
+    },
+    "environment": {
+      "type": "string",
+      "enum": [
+        "studio",
+        "meadow",
+        "night",
+        "desert"
+      ]
+    },
+    "totalDuration": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 300
+    },
+    "cameraDirector": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "shotType",
+        "movement",
+        "startTime",
+        "duration",
+        "easing",
+        "focusTarget"
+      ],
+      "properties": {
+        "shotType": {
+          "type": "string",
+          "enum": [
+            "wide",
+            "medium",
+            "medium_close_up",
+            "close_up"
+          ]
+        },
+        "movement": {
+          "type": "string",
+          "enum": [
+            "dolly_in",
+            "dolly_out",
+            "pan_follow",
+            "static_breath"
+          ]
+        },
+        "startTime": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 300
+        },
+        "duration": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 300
+        },
+        "easing": {
+          "type": "string",
+          "const": "easeInOutCubic"
+        },
+        "focusTarget": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        }
+      }
+    },
+    "actingTimeline": {
+      "type": "array",
+      "maxItems": 200,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "start",
+              "duration",
+              "actor",
+              "action",
+              "prop"
+            ],
+            "properties": {
+              "start": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 300
+              },
+              "duration": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 300
+              },
+              "actor": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 20000
+              },
+              "action": {
+                "type": "string",
+                "const": "hold_object"
+              },
+              "dialogue": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1,
+                "maxLength": 20000
+              },
+              "prop": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 20000
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "start",
+              "duration",
+              "actor",
+              "action",
+              "prop"
+            ],
+            "properties": {
+              "start": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 300
+              },
+              "duration": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 300
+              },
+              "actor": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 20000
+              },
+              "action": {
+                "type": "string",
+                "const": "swipe_device"
+              },
+              "dialogue": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1,
+                "maxLength": 20000
+              },
+              "prop": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 20000
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 12
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "start",
+              "duration",
+              "actor",
+              "action",
+              "target"
+            ],
+            "properties": {
+              "start": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 300
+              },
+              "duration": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 300
+              },
+              "actor": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 20000
+              },
+              "action": {
+                "type": "string",
+                "const": "look_at"
+              },
+              "dialogue": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1,
+                "maxLength": 20000
+              },
+              "target": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 20000
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "start",
+              "duration",
+              "actor",
+              "action"
+            ],
+            "properties": {
+              "start": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 300
+              },
+              "duration": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 300
+              },
+              "actor": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 20000
+              },
+              "action": {
+                "type": "string",
+                "const": "raise_eyebrow"
+              },
+              "dialogue": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1,
+                "maxLength": 20000
+              },
+              "intensity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "start",
+              "duration",
+              "actor",
+              "action",
+              "target"
+            ],
+            "properties": {
+              "start": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 300
+              },
+              "duration": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 300
+              },
+              "actor": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 20000
+              },
+              "action": {
+                "type": "string",
+                "const": "point_at"
+              },
+              "dialogue": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1,
+                "maxLength": 20000
+              },
+              "target": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 20000
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "start",
+              "duration",
+              "actor",
+              "action"
+            ],
+            "properties": {
+              "start": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 300
+              },
+              "duration": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 300
+              },
+              "actor": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 20000
+              },
+              "action": {
+                "type": "string",
+                "const": "explain"
+              },
+              "dialogue": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1,
+                "maxLength": 20000
+              },
+              "intensity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "start",
+              "duration",
+              "actor",
+              "action"
+            ],
+            "properties": {
+              "start": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 300
+              },
+              "duration": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 300
+              },
+              "actor": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 20000
+              },
+              "action": {
+                "type": "string",
+                "const": "shrug"
+              },
+              "dialogue": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1,
+                "maxLength": 20000
+              },
+              "intensity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "start",
+              "duration",
+              "actor",
+              "action"
+            ],
+            "properties": {
+              "start": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 300
+              },
+              "duration": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 300
+              },
+              "actor": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 20000
+              },
+              "action": {
+                "type": "string",
+                "const": "walk"
+              },
+              "dialogue": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1,
+                "maxLength": 20000
+              },
+              "to": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "number",
+                  "minimum": -20,
+                  "maximum": 20
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "start",
+              "duration",
+              "actor",
+              "action",
+              "prop"
+            ],
+            "properties": {
+              "start": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 300
+              },
+              "duration": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 300
+              },
+              "actor": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 20000
+              },
+              "action": {
+                "type": "string",
+                "const": "dig"
+              },
+              "dialogue": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1,
+                "maxLength": 20000
+              },
+              "prop": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 20000
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 12
+              },
+              "intensity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

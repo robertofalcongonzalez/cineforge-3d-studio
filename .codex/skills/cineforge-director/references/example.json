@@ -1,0 +1,54 @@
+{
+  "engine": "CineForge-ThreeJS-v1",
+  "sceneId": "scene_1",
+  "sceneTitle": "El mensaje",
+  "environment": "studio",
+  "totalDuration": 7,
+  "cameraDirector": {
+    "shotType": "medium",
+    "movement": "dolly_in",
+    "startTime": 0,
+    "duration": 5,
+    "easing": "easeInOutCubic",
+    "focusTarget": "scene"
+  },
+  "actingTimeline": [
+    {
+      "start": 0,
+      "duration": 1,
+      "actor": "Pedro",
+      "action": "hold_object",
+      "prop": "Móvil",
+      "dialogue": null
+    },
+    {
+      "start": 1,
+      "duration": 1.8,
+      "actor": "Pedro",
+      "action": "swipe_device",
+      "prop": "Móvil",
+      "count": 2
+    },
+    {
+      "start": 2.7,
+      "duration": 1.2,
+      "actor": "Pedro",
+      "action": "look_at",
+      "target": "Lucas"
+    },
+    {
+      "start": 3.4,
+      "duration": 1.4,
+      "actor": "Pedro",
+      "action": "raise_eyebrow",
+      "intensity": 1
+    },
+    {
+      "start": 4.3,
+      "duration": 2.5,
+      "actor": "Lucas",
+      "action": "explain",
+      "dialogue": "O mundo digital também é físico."
+    }
+  ]
+}

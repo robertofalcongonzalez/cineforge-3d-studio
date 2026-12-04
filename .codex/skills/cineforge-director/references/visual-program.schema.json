@@ -1,0 +1,222 @@
+{
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "integer",
+      "enum": [
+        1
+      ]
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "character",
+        "object"
+      ]
+    },
+    "appearance": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "color": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "hair": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "skin": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "ink": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "capeColor": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "hatColor": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "glasses": {
+              "type": "boolean"
+            },
+            "armor": {
+              "type": "boolean"
+            },
+            "cape": {
+              "type": "boolean"
+            },
+            "hat": {
+              "type": "string",
+              "enum": [
+                "none",
+                "hat",
+                "helmet",
+                "crown"
+              ]
+            },
+            "hairStyle": {
+              "type": "string",
+              "enum": [
+                "short",
+                "long",
+                "bald"
+              ]
+            },
+            "beard": {
+              "type": "boolean"
+            },
+            "outfit": {
+              "type": "string",
+              "enum": [
+                "shirt",
+                "robe",
+                "jacket"
+              ]
+            }
+          },
+          "required": [
+            "color",
+            "hair",
+            "skin",
+            "ink",
+            "capeColor",
+            "hatColor",
+            "glasses",
+            "armor",
+            "cape",
+            "hat",
+            "hairStyle",
+            "beard",
+            "outfit"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "baseProp": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "custom",
+            "phone",
+            "shovel",
+            "chest",
+            "table",
+            "sword",
+            "box"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "parts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "shape": {
+            "type": "string",
+            "enum": [
+              "box",
+              "sphere",
+              "cylinder",
+              "cone",
+              "torus",
+              "plane"
+            ]
+          },
+          "anchor": {
+            "type": "string",
+            "enum": [
+              "root",
+              "head",
+              "torso",
+              "handL",
+              "handR"
+            ]
+          },
+          "position": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -12,
+              "maximum": 12
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "size": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0.005,
+              "maximum": 20
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "rotation": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -6.283185307179586,
+              "maximum": 6.283185307179586
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "color": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "finish": {
+            "type": "string",
+            "enum": [
+              "painted",
+              "metal",
+              "unlit"
+            ]
+          },
+          "opacity": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 1
+          }
+        },
+        "required": [
+          "shape",
+          "anchor",
+          "position",
+          "size",
+          "rotation",
+          "color",
+          "finish",
+          "opacity"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 64
+    }
+  },
+  "required": [
+    "version",
+    "kind",
+    "appearance",
+    "baseProp",
+    "parts"
+  ],
+  "additionalProperties": false
+}

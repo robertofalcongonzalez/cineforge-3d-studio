@@ -1,0 +1,18 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {callOpenAI} from '../src/ai-providers.js';
+import {assetResponseSchema} from '../src/ai-contract.js';
+import {deleteAsset,validateBlueprint} from '../src/visual-program.js';
+import {applyScenePlan,aiContext} from '../src/ai-contract.js';
+import {starterProject} from '../src/model.js';
+import {validateProject} from '../src/contract.js';
+import {characterBlueprint,objectBlueprint,scenePlan,fixtureGenerate} from './ai-fixtures.mjs';
+test('Borrar recurso limpia todas sus escenas y referencias sin mutar el original',()=>{const p=starterProject(),s=structuredClone(p.scenes[0]);s.id='otra';s.compiledScript.sceneId='otra';s.compiledScript.cameraDirector.focusTarget='Pedro';s.compiledScript.actingTimeline.push({actor:'Lucas',action:'look_at',target:'Pedro',start:0,duration:1});p.scenes.push(s);const before=JSON.stringify(p),updated=deleteAsset(p,'pedro');assert.equal(JSON.stringify(p),before);assert.equal(updated.characters.length,1);for(const s of updated.scenes){assert.ok(!s.instances.some(i=>i.assetId==='pedro'));assert.ok(!s.compiledScript.actingTimeline.some(a=>a.actor==='Pedro'||a.target==='Pedro'));}assert.deepEqual(validateProject(updated),[]);});
+test('Los programas visuales válidos aceptan detalles; rechazan código y geometría desbordada',()=>{assert.deepEqual(validateBlueprint(characterBlueprint(),'character'),[]);assert.deepEqual(validateBlueprint(objectBlueprint(),'object'),[]);const bad=characterBlueprint();bad.parts[0].code='fetch(secret)';assert.ok(validateBlueprint(bad,'character').length);delete bad.parts[0].code;bad.parts[0].size=[10000,1,1];assert.ok(validateBlueprint(bad,'character').length);});
+test('Plan de escena crea recursos, coloca instancias y conserva el proyecto ante un plan inválido',()=>{const p=starterProject(),context=aiContext(p,p.scenes[0]),plan=scenePlan(context);let n=0;const updated=applyScenePlan(p,'scene_1',plan,prefix=>prefix+ ++n);assert.deepEqual(validateProject(updated),[]);assert.equal(updated.scenes[0].setDesign.parts.length,7);assert.equal(p.objects.length,2);assert.equal(updated.objects.length,3);const before=JSON.stringify(p);plan.instances[0].assetName='Desconocido';assert.throws(()=>applyScenePlan(p,'scene_1',plan,()=> 'x'));assert.equal(JSON.stringify(p),before);});
+test('Responses usa Structured Outputs y no incluye la clave en contexto, con manejo de incompletos y rechazos',async()=>{const previous=globalThis.fetch,key='sk-'+'test-credential-only',request={schema:assetResponseSchema,apiKey:key,model:'gpt-6.2-sol',maxOutputTokens:12000,kind:'object',prompt:'Telescopio',name:'Telescopio',style:'illustrated'};let captured;
+ try{globalThis.fetch=async(url,options)=>{assert.equal(url,'https://api.openai.com/v1/responses');captured=JSON.parse(options.body);return new Response(JSON.stringify({status:'completed',output:[{type:'message',content:[{type:'output_text',text:JSON.stringify({blueprint:objectBlueprint(),notes:'Listo'})}]}],usage:{input_tokens:5,output_tokens:10,total_tokens:15}}),{status:200});};const result=await callOpenAI(request);assert.equal(result.usage.total_tokens,15);assert.equal(captured.store,false);assert.equal(captured.text.format.strict,true);assert.ok(!JSON.stringify(captured).includes(key));
+  for(const payload of [{status:'incomplete'},{status:'completed',output:[{content:[{type:'refusal'}]}]}]){globalThis.fetch=async()=>new Response(JSON.stringify(payload));await assert.rejects(()=>callOpenAI(request));}
+  globalThis.fetch=async()=>new Response('{}',{status:401});await assert.rejects(()=>callOpenAI(request),/clave/);
+ }finally{globalThis.fetch=previous;}
+});

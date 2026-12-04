@@ -1,0 +1,8 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {providerError} from '../src/provider-errors.js';
+const response=(code,type='insufficient_quota',headers={})=>new Response(JSON.stringify({error:{code,type,message:'Provider details'}}),{status:429,headers});
+test('Distingue causas de crédito, gasto y cuota; no confunde límites específicos con saldo agotado',async()=>{
+ for(const [code,expected,url] of [['credit_balance_exhausted',/saldo prepago/,'billing'],['organization_spend_limit_exceeded',/organización alcanzó su límite de gasto/,'limits'],['project_spend_limit_exceeded',/proyecto de OpenAI/,'settings'],['api_key_spend_limit_exceeded',/clave API alcanzó/,'api-keys'],['organization_usage_limit_exceeded',/uso asignado/,'limits'],['insufficient_quota',/no identifica por sí solo/,'billing']]){const e=await providerError(response(code));assert.match(e.message,expected);assert.ok(e.helpUrl.includes(url));assert.equal(e.providerCode,code);assert.equal(e.status,429);}
+});
+test('Conserva Retry-After, request ID y causa desconocida sin adivinar cuota',async()=>{const e=await providerError(response('rate_limit_exceeded','rate_limit_error',{'Retry-After':'23','X-Request-ID':'req_test'}));assert.match(e.message,/temporal/);assert.match(e.message,/23 segundos/);assert.equal(e.retryAfterSeconds,23);assert.equal(e.requestId,'req_test');const unknown=await providerError(response('new_code','other'));assert.match(unknown.message,/no se puede distinguir/);assert.equal(unknown.helpUrl,null);const malformed=await providerError(new Response('not JSON',{status:429}));assert.equal(malformed.status,429);});

@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "coreTestsPassed": 24,
+  "contracts": [
+    "cineforge_connection",
+    "cineforge_asset",
+    "cineforge_scene"
+  ],
+  "explicitTypesAndEnums": true,
+  "reproducesReportedMissingType": true,
+  "exportedSchemasMatchRuntime": true,
+  "invalidSchemaBlockedBeforeFetch": true,
+  "transport": "intercepted fetch; no OpenAI calls",
+  "liveOpenAIValidated": false,
+  "build": "passed"
+}

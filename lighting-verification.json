@@ -1,0 +1,87 @@
+{
+  "passed": true,
+  "scenes": [
+    {
+      "environment": "studio",
+      "replaceDefault": false,
+      "floors": [
+        {
+          "receive": true,
+          "textured": true
+        }
+      ],
+      "casters": 24,
+      "shadowEnabled": true,
+      "keyShadow": true,
+      "keyIntensity": 1.25,
+      "ambientIntensity": 0.75
+    },
+    {
+      "environment": "studio",
+      "replaceDefault": true,
+      "floors": [
+        {
+          "receive": true,
+          "textured": true
+        }
+      ],
+      "casters": 3,
+      "shadowEnabled": true,
+      "keyShadow": true,
+      "keyIntensity": 1.25,
+      "ambientIntensity": 0.75
+    },
+    {
+      "environment": "night",
+      "replaceDefault": false,
+      "floors": [
+        {
+          "receive": true,
+          "textured": true
+        }
+      ],
+      "casters": 26,
+      "shadowEnabled": true,
+      "keyShadow": true,
+      "keyIntensity": 0.6,
+      "ambientIntensity": 0.45
+    },
+    {
+      "environment": "meadow",
+      "replaceDefault": false,
+      "floors": [
+        {
+          "receive": true,
+          "textured": true
+        }
+      ],
+      "casters": 26,
+      "shadowEnabled": true,
+      "keyShadow": true,
+      "keyIntensity": 1.25,
+      "ambientIntensity": 0.75
+    },
+    {
+      "environment": "desert",
+      "replaceDefault": false,
+      "floors": [
+        {
+          "receive": true,
+          "textured": true
+        }
+      ],
+      "casters": 24,
+      "shadowEnabled": true,
+      "keyShadow": true,
+      "keyIntensity": 1.25,
+      "ambientIntensity": 0.75
+    }
+  ],
+  "javascriptErrors": [],
+  "realInferenceCalls": 0,
+  "date": "2026-12-04",
+  "nodeTestsPassed": 38,
+  "buildPassed": true,
+  "originalScreenshotSceneImported": false,
+  "beforeAfterVisuallyReviewed": true
+}
