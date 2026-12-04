@@ -30,7 +30,8 @@ Revisión solicitada: AdSense muestra «Preparando el sitio» y «Se solicitó l
 - Página raíz inspeccionada visualmente; enlaza al estudio y al código público.
 - Build del estudio y comprobación del artefacto de Pages correctos.
 - AdSense confirma «Gracias por conectar el sitio».
-- Pendiente del titular: «Pagos → Cuéntanos sobre ti → Ingresar información».
+- Datos de pagos enviados por el titular; AdSense confirma «Tenemos su información»
+  y «Completó todos los pasos». No se almacenan datos personales de pagos aquí.
 - Pendiente de Google: revisión y aprobación del sitio.
 
 La integración de anuncios de pago aún no está activa. Solo se han publicado
@@ -38,3 +39,32 @@ metadatos de verificación y ads.txt; no se han añadido scripts publicitarios
 ni activado anuncios automáticos. Antes de servir anuncios, aislar su ejecución
 del almacenamiento de claves BYOK y configurar los requisitos de privacidad
 y consentimiento aplicables.
+
+## Unidad creada y siguiente decisión
+
+- Nombre: CineForge - banner discreto.
+- Tipo: anuncio gráfico de tamaño fijo, 320 × 50 píxeles.
+- ID público del bloque: 9269577126.
+- Creación confirmada en el generador de código y en la lista de unidades.
+- Anuncios automáticos: desactivados según el panel del sitio.
+
+No insertar todavía el código generado: `src/ai-client.js` guarda la configuración
+BYOK en `localStorage` bajo `cineforge.byok.v1`. La portada y el editor actuales
+comparten origen; cambiar solo la ruta no separa ese almacenamiento. Un script
+externo ejecutado en cualquiera de esas páginas puede acceder a él.
+
+Decisión del titular: opción C, conservar el bloque creado y esperar la aprobación
+de Google antes de cambiar el alojamiento o integrar publicidad. Antes de cargar publicidad en el origen actual, deben
+retirarse de él las claves guardadas mediante una migración controlada.
+
+Última comprobación: el panel sigue en «Preparando el sitio». El estado de ads.txt
+todavía figura como «No encontrado», aunque el archivo público responde HTTP 200;
+no se presupone que Google lo haya rastreado ni aceptado todavía.
+
+Después: preparar política de privacidad y consentimiento según la configuración
+final, colocar el bloque separado de los controles y comprobar su presentación.
+No usar un iframe publicitario como solución de aislamiento: las FAQ de AdSense
+lo prohíben. Fuentes oficiales:
+
+- https://support.google.com/adsense/answer/3394713?hl=en
+- https://support.google.com/adsense/answer/13554116?hl=en
