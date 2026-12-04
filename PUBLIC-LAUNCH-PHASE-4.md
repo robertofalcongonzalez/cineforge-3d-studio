@@ -20,11 +20,40 @@
 ## Plan y tareas previas a cambios
 
 1. [x] Revisar código actual, README antiguo y visibilidad del repositorio.
-2. [ ] Capturar la demo pública sin claves ni datos personales.
-3. [ ] Redactar README y revisar exactitud, rutas, enlaces e imagen de cabecera.
-4. [ ] Documentar resultado y guardar commits local/público del trabajo.
-5. [ ] Publicar y comprobar visibilidad anónima, README público y workflow final.
+2. [x] Capturar la demo pública sin claves ni datos personales.
+3. [x] Redactar README y revisar exactitud, rutas, enlaces e imagen de cabecera.
+4. [x] Documentar resultado y guardar commits local/público del trabajo.
+5. [x] Publicar y comprobar visibilidad anónima, README público y workflow final.
 
 ## Resultado
 
-Pendiente de redacción y verificación.
+Fase 4 redactada, publicada y verificada.
+
+- README en inglés con resumen en español: cabecera, demo real, modos Demo/BYOK,
+  arquitectura y módulos enlazados, flujo con Codex, desarrollo local, build,
+  despliegue, formatos de exportación, alcance real y redes del creador.
+- Captura real de la web pública incluida en docs/demo.png (1536×1309), revisada
+  visualmente, sin claves ni datos personales. Espacio del futuro GIF reservado
+  mediante comentario Markdown; la cabecera no referencia imágenes inexistentes.
+- Corregidas las instrucciones antiguas de OAuth y proxy: las claves son BYOK,
+  se guardan en localStorage y las peticiones van directamente al proveedor.
+- Trece rutas de documentación/imagen comprobadas. Sin candidatos a credenciales
+  en el README. El comportamiento del editor y el artefacto Pages no se cambiaron.
+- API de GitHub confirma visibility=public y private=false. Repositorio y demo
+  accesibles mediante HTTP 200 sin autenticación. No fue necesario cambiar la
+  visibilidad, porque ya era pública.
+- README y PNG publicados coinciden con los archivos revisados (normalizando
+  saltos de línea en el Markdown). README renderizado y captura cargada en GitHub,
+  comprobados con un perfil temporal de Edge sin iniciar sesión.
+- El workflow de publicación del README terminó con éxito:
+  https://github.com/robertofalcongonzalez/cineforge-3d-studio/actions/runs/47319752194
+- Evidencia: phase4-verification.json. Captura del README renderizado en
+  working/phase4/readme-public.png, excluida del commit.
+
+Repositorio: https://github.com/robertofalcongonzalez/cineforge-3d-studio
+
+Demo: https://robertofalcongonzalez.github.io/cineforge-3d-studio/
+
+Archivos del trabajo: README.md, docs/demo.png, SPEC.md,
+PUBLIC-LAUNCH-PHASE-4.md y phase4-verification.json. Sin cambios en Game ajenos a
+CineForge ni llamadas reales a proveedores de IA.
