@@ -1,12 +1,14 @@
 (() => {
  document.querySelector('[data-privacy-settings]')?.addEventListener('click',()=>{
   if(typeof window.googlefc?.showRevocationMessage==='function')window.googlefc.showRevocationMessage();
-  else document.querySelector('[data-privacy-status]').textContent='No se están cargando anuncios o las opciones de Google aún no están disponibles. Puedes gestionar anuncios en myadcenter.google.com.';
+  else document.querySelector('[data-privacy-status]').textContent='Anúncios desativados nesta versão. Nenhum código de publicidade foi carregado.';
  });
  // Never run third-party code until the old BYOK value has been removed.
  if(window.cineforgeStorageClean!==true)return;
  // Enable only after the Google CMP message has been published and verified.
  if(document.documentElement.dataset.adsenseReady!=='true')return;
+ // Restrict future activation to the homepage, even after accidental inclusion.
+ if(!['/','/index.html'].includes(window.location.pathname))return;
  const slot=document.querySelector('.adsbygoogle');
  if(slot)document.querySelector('.advertisement').hidden=false;
  const script=document.createElement('script');

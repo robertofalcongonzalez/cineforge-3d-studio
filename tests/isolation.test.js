@@ -36,7 +36,7 @@ test('el cargador no contacta con Google si la limpieza no se ha confirmado',asy
  assert.equal(appends,0);
  for(const hasSlot of [false,true]){
   let loaded;const slot=hasSlot?{}:null,ad={hidden:true};
-  const context={window:{cineforgeStorageClean:true},MutationObserver:class{observe(){}},document:{
+  const context={window:{cineforgeStorageClean:true,location:{pathname:'/'}},MutationObserver:class{observe(){}},document:{
    documentElement:{dataset:{adsenseReady:'true'}},
    querySelector(selector){return selector==='.adsbygoogle'?slot:selector==='.advertisement'?ad:null;},
    createElement(){return {};},head:{append(script){loaded=script;}}
@@ -51,4 +51,19 @@ test('el cargador no contacta con Google si la limpieza no se ha confirmado',asy
  assert.ok(!index.includes('src="https://pagead2.'));
  const editor=await readFile(new URL('../index.html',import.meta.url),'utf8');
  assert.ok(editor.includes("script-src 'self'"));assert.ok(!editor.includes('adsense'));assert.ok(!editor.includes('adsbygoogle'));
+});
+
+test('los anuncios solo pueden cargarse en la homepage y quedan apagados por defecto',async()=>{
+ const script=await readFile(new URL('../sites/adsense-root/adsense.js',import.meta.url),'utf8');
+ for(const pathname of ['/privacy.html','/terms.html','/contact.html','/editor/','/projects/']){
+  let appends=0;
+  vm.runInNewContext(script,{window:{cineforgeStorageClean:true,location:{pathname}},document:{querySelector(){return null;},documentElement:{dataset:{adsenseReady:'true'}},head:{append(){appends++;}}}});
+  assert.equal(appends,0,pathname);
+ }
+ const home=await readFile(new URL('../sites/adsense-root/index.html',import.meta.url),'utf8');
+ assert.ok(home.includes('data-adsense-ready="false"'));
+ for(const file of ['privacy.html','terms.html','contact.html']){
+  const html=await readFile(new URL('../sites/adsense-root/'+file,import.meta.url),'utf8');
+  assert.ok(!html.includes('src="./adsense.js"'),file);
+ }
 });

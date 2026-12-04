@@ -1,5 +1,10 @@
 # CineForge 3D Studio
 
+Public homepage source: [pt-BR landing](./sites/adsense-root/index.html).
+The landing includes a textual tutorial, FAQ and legal pages, with advertising
+disabled. See [verified project description](./docs/PROJECT_DESCRIPTION.md) and
+[landing implementation and checks](./docs/landing-plan.md).
+
 **Direct a 3D scene from text, refine its timeline, and play it in your browser.**
 
 CineForge is a Three.js previs and scene-direction tool built around validated JSON. It combines illustrated characters and procedural 3D sets with timed acting, a director camera, and an editable script. Try the included scene immediately, or connect your own AI provider to generate characters, props, and scene plans.
