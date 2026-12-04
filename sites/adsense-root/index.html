@@ -1,14 +1,15 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-adsense-ready="false">
 <head>
  <meta charset="utf-8">
+ <script src="./storage-cleanup.js"></script>
  <meta name="viewport" content="width=device-width,initial-scale=1">
  <meta name="google-adsense-account" content="ca-pub-4434840104092492">
  <meta name="description" content="CineForge 3D Studio: previsualización y dirección de escenas 3D desde el navegador, con guion JSON y herramientas para creadores.">
  <title>CineForge — Estudio de dirección 3D</title>
  <style>
   :root{color-scheme:dark;font-family:system-ui,sans-serif;color:#dce0df;background:#10161b}*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:28px;background:radial-gradient(ellipse at 30% 0,#29313755,transparent 70%)}main{max-width:860px;padding:clamp(24px,6vw,64px);border:1px solid #6b5c43;border-radius:12px;background:linear-gradient(115deg,#1b252aef,#151e24fa),repeating-linear-gradient(35deg,transparent 0 4px,#d2b1760a 4px 5px)}h1,h2{font-family:Georgia,serif;font-weight:400;color:#efe4d0}h1{font-size:clamp(38px,7vw,64px);margin:8px 0 20px}h2{font-size:22px;margin:28px 0 12px}.eyebrow{font-size:11px;letter-spacing:2px;color:#d2b176}p,li{font-size:15px;line-height:1.8;color:#aebdc2}ul{padding-left:20px}.actions{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 12px}a{color:#d2b176;text-underline-offset:4px}a:focus-visible{outline:2px solid #d2b176;outline-offset:5px}.button{display:inline-block;border:1px solid #d2b176;border-radius:6px;padding:12px 18px;background:#d2b176;color:#152027;font-weight:600;text-decoration:none}.secondary{background:transparent;color:#d2b176}footer{margin-top:32px;padding-top:20px;border-top:1px solid #344047;font-size:12px;line-height:1.8;color:#8fa1a8}
- </style>
+ button[data-privacy-settings]{font:inherit;background:transparent;color:#d2b176;border:1px solid #6b5c43;padding:8px;cursor:pointer}@media(max-width:430px){body{padding:12px}main{padding:14px}}@media(max-width:379px){.advertisement{display:none}}</style>
 </head>
 <body>
  <main>
@@ -16,7 +17,7 @@
   <h1>CineForge 3D Studio</h1>
   <p>Un estudio de previsualización y dirección 3D que funciona en tu navegador. Explora una escena, organiza las acciones de sus personajes y ajusta la cámara antes de exportar tu trabajo.</p>
   <div class="actions">
-   <a class="button" href="/cineforge-3d-studio/">Abrir el estudio</a>
+   <a class="button" href="https://cineforge-studio.robertofalcon-social.chatgpt.site/" rel="noopener noreferrer">Abrir el estudio</a>
    <a class="button secondary" href="https://github.com/robertofalcongonzalez/cineforge-3d-studio">Ver código y documentación</a>
   </div>
   <h2>Prueba la escena sin clave</h2>
@@ -28,7 +29,12 @@
    <li>Modo BYOK opcional para generar con tu proveedor de IA, usando tu propia clave.</li>
    <li>Exportación de proyectos, skills para Codex, fotogramas PNG y vídeo WebM sin audio.</li>
   </ul>
-  <footer>Proyecto CineForge · <a href="https://www.youtube.com/channel/UCEv6q5qtiFsw7xiVrvfkUMQ">YouTube</a> · <a href="https://www.facebook.com/profile.php?id=61596817665699">Facebook</a> · <a href="https://www.tiktok.com/@ptecnol">TikTok</a></footer>
+  <aside hidden class="advertisement" aria-label="Publicidad" style="margin:36px 0;max-width:100%;text-align:center">
+   <p style="font-size:12px;margin-bottom:8px">Publicidad</p>
+   <ins class="adsbygoogle" style="display:inline-block;width:320px;height:50px" data-ad-client="ca-pub-4434840104092492" data-ad-slot="1992355356"></ins>
+  </aside>
+  <footer>Proyecto CineForge · <a href="https://www.youtube.com/channel/UCEv6q5qtiFsw7xiVrvfkUMQ">YouTube</a> · <a href="https://www.facebook.com/profile.php?id=61596817665699">Facebook</a> · <a href="https://www.tiktok.com/@ptecnol">TikTok</a> · <a href="./privacy.html">Privacidad</a> · <a href="/cineforge-3d-studio/">Recuperar proyectos antiguos</a>
+  <p><button type="button" data-privacy-settings>Opciones de privacidad y cookies</button></p><p data-privacy-status role="status"></p></footer>
  </main>
-</body>
+<script src="./adsense.js"></script></body>
 </html>

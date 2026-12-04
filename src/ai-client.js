@@ -1,11 +1,18 @@
 import {PROVIDERS,generateWithProvider} from './ai-providers.js';
 import {assetResponseSchema,sceneResponseSchema,connectionResponseSchema} from './ai-contract.js';
 import {assertResponseValue} from './response-schema.js';
+import {isLegacyOrigin,STUDIO_URL} from './deployment.js';
 export const AI_STORAGE='cineforge.byok.v1';
 export class AIClient{
- #config=null;#storage;#fetch;
- constructor({storage,fetcher}={}){
+ #config=null;#storage;#fetch;#legacy;
+ constructor({storage,fetcher,origin=globalThis.location?.origin}={}){
   this.#fetch=fetcher;this.warning='';
+  this.#legacy=isLegacyOrigin(origin);
+  if(this.#legacy){
+   try{(storage===undefined?globalThis.localStorage:storage)?.removeItem(AI_STORAGE);}catch{}
+   this.warning='El estudio con API Key se ha trasladado a '+STUDIO_URL;
+   return;
+  }
   try{this.#storage=storage===undefined?globalThis.localStorage:storage;const raw=this.#storage?.getItem(AI_STORAGE);if(raw)this.#config=this.validate(JSON.parse(raw));}
   catch{this.warning='No se pudo recuperar la configuración API. Abre API Key para configurarla.';}
  }
@@ -16,6 +23,7 @@ export class AIClient{
  get status(){const c=this.#config;return {configured:!!c,provider:c?.provider||'openai',providerName:PROVIDERS[c?.provider||'openai'].name,model:c?.model||'',maxOutputTokens:c?.maxOutputTokens||12000};}
  async refresh(){return this.status;}
  async configure(config){
+  if(this.#legacy)throw new Error('Configura tu clave únicamente en el estudio aislado: '+STUDIO_URL);
   const next=this.validate({...config,apiKey:config.apiKey?.trim()||(config.provider===this.#config?.provider?this.#config.apiKey:'')});
   if(!this.#storage)throw new Error('El navegador no permite guardar la configuración API.');
   try{this.#storage.setItem(AI_STORAGE,JSON.stringify(next));}catch{throw new Error('No se pudo guardar API Key en este navegador.');}

@@ -4,9 +4,9 @@
 
 CineForge is a Three.js previs and scene-direction tool built around validated JSON. It combines illustrated characters and procedural 3D sets with timed acting, a director camera, and an editable script. Try the included scene immediately, or connect your own AI provider to generate characters, props, and scene plans.
 
-**[Open the live demo](https://robertofalcongonzalez.github.io/cineforge-3d-studio/)** · [Source code](https://github.com/robertofalcongonzalez/cineforge-3d-studio) · [Build & deployment](https://github.com/robertofalcongonzalez/cineforge-3d-studio/actions/workflows/deploy.yml)
+**[Open the live demo](https://cineforge-studio.robertofalcon-social.chatgpt.site/)** · [Source code](https://github.com/robertofalcongonzalez/cineforge-3d-studio) · [Build & deployment](https://github.com/robertofalcongonzalez/cineforge-3d-studio/actions/workflows/deploy.yml)
 
-[![CineForge Demo](./docs/demo.gif)](https://robertofalcongonzalez.github.io/cineforge-3d-studio/)
+[![CineForge Demo](./docs/demo.gif)](https://cineforge-studio.robertofalcon-social.chatgpt.site/)
 
 *A real Demo-mode capture: directed scene playback, free-camera orbit, and timeline editing. [Static preview](./docs/demo.png).*
 
@@ -28,7 +28,7 @@ Playback, editing, JSON, and exports work without a key or AI requests. The loca
 4. Use **Estudio BYOK** to create or redesign assets and direct scenes from text. **Probar conexión** makes an explicit API request and consumes provider quota.
 5. Select **Borrar clave** to remove the saved configuration and return to Demo mode.
 
-The selected provider configuration is stored only in `localStorage` for this browser and origin. API calls go directly from the browser to the chosen provider. Stored API configuration is excluded from project JSON and skill ZIP exports. Provider billing, model access, quota, and browser-request permissions apply. Claude accounts must permit direct browser requests.
+The selected provider configuration is stored only in `localStorage` for this browser and the isolated editor origin. Advertising scripts are confined to the separate [project homepage](https://robertofalcongonzalez.github.io/). The old editor address removes its saved BYOK configuration and offers individual project downloads for import into the new editor; enter API keys again there. API calls go directly from the browser to the chosen provider. Stored API configuration is excluded from project JSON and skill ZIP exports. Provider billing, model access, quota, and browser-request permissions apply. Claude accounts must permit direct browser requests.
 
 ## Architecture
 
@@ -53,7 +53,7 @@ The local parser produces ScriptIR from a fixed vocabulary. AI adapters translat
 | [Three.js engine](./src/engine.js), [acting](./src/acting.js), and [camera](./src/camera.js) | Procedural scene construction, animation, director playback, and free-camera inspection. |
 | [Exports](./src/exports.js) | Project JSON, agent-skill ZIP, PNG frames, and WebM recordings. |
 
-The stack uses JavaScript ES modules, Three.js r128, esbuild, and locally compiled Tailwind CSS. It runs as a static application on GitHub Pages; the optional local Node server only serves preview files.
+The stack uses JavaScript ES modules, Three.js r128, esbuild, and locally compiled Tailwind CSS. The editor runs as a static application on its own Sites origin, separated from the advertising homepage on GitHub Pages; the optional local Node server only serves preview files.
 
 ## Work with Codex
 
@@ -83,11 +83,11 @@ npm run build
 npm run verify:pages
 ```
 
-The build preserves the local preview bundles in `dist/` and produces a checked deployment package in `dist/pages/`. The public package contains only HTML, JavaScript, CSS, `.nojekyll`, and the five downloadable skill files. Relative paths support the repository subpath on Pages.
+The build preserves local preview bundles in `dist/`, produces the full isolated editor in `dist/editor/`, and prepares the old-address migration page in `dist/pages/`. The public package contains only HTML, JavaScript, CSS, `.nojekyll`, and the five downloadable skill files. Relative paths support the repository subpath on Pages.
 
-The [deployment workflow](./.github/workflows/deploy.yml) runs on every push to `main` and can also be started manually. It installs dependencies, runs tests, builds and checks the package, then deploys it in a separate job. No AI-provider key is needed in GitHub Actions.
+The [isolated editor deployment guide](./sites/isolated-studio/README.md) preserves the existing Site identity. The [deployment workflow](./.github/workflows/deploy.yml) for the old GitHub Pages address runs on every push to `main` and can also be started manually. It installs dependencies, runs tests, builds and checks the package, then deploys it in a separate job. No AI-provider key is needed in GitHub Actions.
 
-The current suite includes 45 Node tests covering scene contracts, animation, provider adapters, and publication checks. Browser verification covers desktop/mobile layouts, the Pages subpath, playback, editing, imports, and exports. Provider responses in automated tests are simulated; live model behavior depends on the selected service.
+The current suite includes 48 Node tests covering scene contracts, animation, provider adapters, and publication checks. Browser verification covers desktop/mobile layouts, the Pages subpath, playback, editing, imports, and exports. Provider responses in automated tests are simulated; live model behavior depends on the selected service.
 
 ## Scope and export formats
 

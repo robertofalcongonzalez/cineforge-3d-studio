@@ -22,4 +22,13 @@ for(const relative of PAGES_FILES){
  else await copyFile(path.join(root,relative.startsWith('studio.')?'dist/'+relative:relative),target);
 }
 await verifyPages(output);
+// Keep the full editor on its isolated origin; Pages becomes a migration page.
+const editor=path.resolve(root,'dist','editor');
+if(path.dirname(editor)!==path.join(root,'dist'))throw new Error('Directorio del editor inválido.');
+await rm(editor,{recursive:true,force:true});
+for(const relative of PAGES_FILES){const target=path.join(editor,relative);await mkdir(path.dirname(target),{recursive:true});await copyFile(path.join(output,relative),target);}
+const editorHtml=await readFile(path.join(editor,'index.html'),'utf8');
+await writeFile(path.join(editor,'index.html'),editorHtml.replace(/<meta name="google-adsense-account"[^>]*>/g,''));
+await writeFile(path.join(output,'index.html'),await readFile(path.join(root,'sites','studio-moved.html'),'utf8'));
+await verifyPages(output);
 console.log('CineForge: build local en dist/ y publicación verificada en dist/pages/.');
