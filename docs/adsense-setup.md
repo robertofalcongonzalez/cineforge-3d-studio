@@ -24,13 +24,15 @@ claves y cumplir las condiciones del proveedor. No se promete aprobación.
 ## Resultado
 
 La verificación y revisión iniciales pertenecían a la cuenta sustituida.
-Pendiente de repetirlas desde la cuenta existente seleccionada por el titular.
+Repetidas correctamente el 4 de diciembre de 2026 desde la cuenta existente:
+Google confirma «Tu sitio está verificado», «Se solicitó la revisión» y
+«Completó todos los pasos». La aprobación continúa pendiente.
 
 - Raíz pública y ads.txt publicados en https://robertofalcongonzalez.github.io/;
   ambos responden HTTP 200 y contienen los identificadores oficiales.
 - Página raíz inspeccionada visualmente; enlaza al estudio y al código público.
 - Build del estudio y comprobación del artefacto de Pages correctos.
-- Sitio añadido a la cuenta existente; pendiente de verificar la nueva metaetiqueta.
+- Sitio añadido y propiedad verificada en la cuenta existente.
 - Datos de pagos enviados por el titular; AdSense confirma «Tenemos su información»
   en la cuenta existente. No se almacenan datos personales de pagos aquí.
 - Pendiente de Google: revisión y aprobación del sitio.
@@ -59,8 +61,11 @@ Decisión del titular: opción C, conservar el bloque creado y esperar la aproba
 de Google antes de cambiar el alojamiento o integrar publicidad. Antes de cargar publicidad en el origen actual, deben
 retirarse de él las claves guardadas mediante una migración controlada.
 
-La nueva cuenta mostraba «Requiere revisión» al añadir el sitio. Actualizar
-ads.txt al editor vigente; no se presupone que Google lo haya rastreado todavía.
+La nueva cuenta confirma la solicitud de revisión. Metaetiqueta y ads.txt
+publicados con el editor vigente: ambos recursos responden HTTP 200 y la raíz
+ya no contiene el identificador sustituido. No se presupone que Google haya
+rastreado ads.txt todavía. El bloque anterior queda descartado; se creará uno
+de la cuenta vigente cuando se retome la integración tras la aprobación.
 
 Después: preparar política de privacidad y consentimiento según la configuración
 final, colocar el bloque separado de los controles y comprobar su presentación.
