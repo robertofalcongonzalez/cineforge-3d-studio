@@ -5,6 +5,7 @@
 > BYOK directo desde navegador. Banner y limpieza de exclusiones: [PUBLIC-LAUNCH-PHASE-2.md](./PUBLIC-LAUNCH-PHASE-2.md). Las secciones originales siguientes documentan
 > la implementación local previa.
 > Build y publicación Pages: [PUBLIC-LAUNCH-PHASE-3.md](./PUBLIC-LAUNCH-PHASE-3.md).
+> Portafolio y documentación de uso: [README.md](./README.md) y [PUBLIC-LAUNCH-PHASE-4.md](./PUBLIC-LAUNCH-PHASE-4.md).
 
 ## Solicitud y decisiones
 
