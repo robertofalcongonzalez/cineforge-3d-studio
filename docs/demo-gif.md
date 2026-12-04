@@ -31,12 +31,42 @@ muestreo del motor y controles de búsqueda, no una generación con IA.
 ## Plan y tareas previas a producción
 
 1. [x] Revisar estado de fuente/clon público y herramientas de captura/codificación.
-2. [ ] Capturar fotogramas reales de las tres partes con Playwright.
-3. [ ] Codificar GIF con paleta común y duraciones explícitas; revisar muestras.
-4. [ ] Sustituir imagen de cabecera y revisar enlaces/tamaño/bucle.
-5. [ ] Commit local y público, push y verificación anónima del GIF y README.
-6. [ ] Comprobar el despliegue final y documentar el resultado.
+2. [x] Capturar fotogramas reales de las tres partes con Playwright.
+3. [x] Codificar GIF con paleta común y duraciones explícitas; revisar muestras.
+4. [x] Sustituir imagen de cabecera y revisar enlaces/tamaño/bucle.
+5. [x] Commit local y público, push y verificación anónima del GIF y README.
+6. [x] Comprobar el despliegue final y documentar el resultado.
 
 ## Resultado
 
-Pendiente de producción y verificación.
+GIF creado, revisado y publicado.
+
+- docs/demo.gif: 1120×840, 101 fotogramas, 14,05 s, 5.783.534 bytes, bucle infinito.
+- Paleta común de 192 colores; pausas codificadas con duración explícita.
+  Todos los fotogramas se decodifican correctamente. Muestras visuales revisadas
+  al inicio, en actuación, en órbita, en formulario y tras aplicar la edición.
+- Captura real de la demo pública en un perfil temporal sin claves; cero errores
+  JavaScript, peticiones externas a la web o llamadas a proveedores de IA.
+- README con GIF activo en cabecera, enlazado a la demo; captura PNG conservada
+  como alternativa estática. Rutas locales del README comprobadas.
+- Acceso público anónimo al README y GIF con HTTP 200. Hash del archivo remoto
+  idéntico al local. Animación observada en GitHub comparando dos capturas de la
+  imagen visible separadas por 1,6 s; enlace a la demo comprobado.
+- Primer workflow del cambio completado con éxito:
+  https://github.com/robertofalcongonzalez/cineforge-3d-studio/actions/runs/47321378133
+- Evidencia: docs/demo-gif-verification.json. Sin cambios en el editor ni llamadas
+  reales de IA. Los fotogramas de producción permanecen en working/demo-gif,
+  excluidos de Git.
+
+## Reproducir la captura
+
+```text
+python scripts/capture-demo-gif.py
+```
+
+Herramientas opcionales de autoría: Python, Playwright con Edge y Pillow.
+No son dependencias para utilizar ni compilar CineForge. El script fija la
+secuencia y el destino; genera el GIF de documentación y los intermedios en
+working/demo-gif, sin modificar el editor ni los proyectos personales.
+
+README público: https://github.com/robertofalcongonzalez/cineforge-3d-studio#readme

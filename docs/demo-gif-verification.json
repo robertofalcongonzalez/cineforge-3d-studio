@@ -1,0 +1,58 @@
+{
+  "status": "verified",
+  "local": {
+    "path": "docs/demo.gif",
+    "width": 1120,
+    "height": 840,
+    "frames": 101,
+    "durationMs": 14050,
+    "loop": 0,
+    "bytes": 5783534,
+    "source": "https://robertofalcongonzalez.github.io/cineforge-3d-studio/",
+    "javascriptErrors": [],
+    "externalRequests": [],
+    "realAIRequests": 0,
+    "readmeHeaderUsesGIF": true,
+    "localLinksValid": [
+      "./docs/demo.gif",
+      "./docs/demo.png",
+      "./src/compiler.js",
+      "./src/ai-providers.js",
+      "./src/contract.js",
+      "./src/ai-contract.js",
+      "./src/engine.js",
+      "./src/acting.js",
+      "./src/camera.js",
+      "./src/exports.js",
+      "./.codex/skills/cineforge-director/SKILL.md",
+      "./.github/workflows/deploy.yml",
+      "./SPEC.md",
+      "./PUBLIC-LAUNCH-PHASE-3.md"
+    ],
+    "allFramesDecoded": true,
+    "commonPaletteColors": 192,
+    "visualSamplesReviewed": [
+      0,
+      30,
+      70,
+      83,
+      98,
+      100
+    ],
+    "sha256": "d8a22a888ae3b0a89764c62e6fd7ca5624f4831b919a42b473155333311d0b52",
+    "staticPreviewPreserved": true,
+    "applicationCodeChanged": false
+  },
+  "public": {
+    "repository": "https://github.com/robertofalcongonzalez/cineforge-3d-studio",
+    "publicCommit": "9fd354e257898d1f84abd482ff85855955d173b1",
+    "anonymousREADMEStatus": 200,
+    "anonymousGIFStatus": 200,
+    "publicGIFMatchesReviewedSHA256": "d8a22a888ae3b0a89764c62e6fd7ca5624f4831b919a42b473155333311d0b52",
+    "headerGIFLoaded": true,
+    "animationObservedInGitHub": true,
+    "headerLinksToLiveDemo": true,
+    "workflowURL": "https://github.com/robertofalcongonzalez/cineforge-3d-studio/actions/runs/47321378133",
+    "workflowConclusion": "success"
+  }
+}
