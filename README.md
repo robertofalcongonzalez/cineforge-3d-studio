@@ -6,10 +6,9 @@ CineForge is a Three.js previs and scene-direction tool built around validated J
 
 **[Open the live demo](https://robertofalcongonzalez.github.io/cineforge-3d-studio/)** · [Source code](https://github.com/robertofalcongonzalez/cineforge-3d-studio) · [Build & deployment](https://github.com/robertofalcongonzalez/cineforge-3d-studio/actions/workflows/deploy.yml)
 
-<!-- Demo GIF/video slot: replace the still below with ![CineForge Demo](./docs/demo.gif) when ready. -->
-[![CineForge Demo](./docs/demo.png)](https://robertofalcongonzalez.github.io/cineforge-3d-studio/)
+[![CineForge Demo](./docs/demo.gif)](https://robertofalcongonzalez.github.io/cineforge-3d-studio/)
 
-*The live editor running the included Lucas & Pedro scene in Demo mode.*
+*A real Demo-mode capture: directed scene playback, free-camera orbit, and timeline editing. [Static preview](./docs/demo.png).*
 
 ## Try Demo mode — no API key
 
