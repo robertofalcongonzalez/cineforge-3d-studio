@@ -22,4 +22,19 @@ claves y cumplir las condiciones del proveedor. No se promete aprobación.
 
 ## Resultado
 
-Configuración en curso. La integración de anuncios de pago aún no está activa.
+Propiedad verificada por Google mediante metaetiqueta el 4 de diciembre de 2026.
+Revisión solicitada: AdSense muestra «Preparando el sitio» y «Se solicitó la revisión».
+
+- Raíz pública y ads.txt publicados en https://robertofalcongonzalez.github.io/;
+  ambos responden HTTP 200 y contienen los identificadores oficiales.
+- Página raíz inspeccionada visualmente; enlaza al estudio y al código público.
+- Build del estudio y comprobación del artefacto de Pages correctos.
+- AdSense confirma «Gracias por conectar el sitio».
+- Pendiente del titular: «Pagos → Cuéntanos sobre ti → Ingresar información».
+- Pendiente de Google: revisión y aprobación del sitio.
+
+La integración de anuncios de pago aún no está activa. Solo se han publicado
+metadatos de verificación y ads.txt; no se han añadido scripts publicitarios
+ni activado anuncios automáticos. Antes de servir anuncios, aislar su ejecución
+del almacenamiento de claves BYOK y configurar los requisitos de privacidad
+y consentimiento aplicables.
