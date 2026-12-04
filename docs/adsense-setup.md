@@ -2,8 +2,9 @@
 
 Estado vigente tras la separación: ver [adsense-isolation.md](./adsense-isolation.md).
 El editor ya está en un origen independiente. El bloque vigente es 1992355356;
-el código de la portada está preparado pero desactivado hasta publicar y comprobar
-el mensaje de consentimiento. Las secciones siguientes documentan la vinculación
+el código de la portada está habilitado tras la confirmación del titular de que
+el mensaje de consentimiento está publicado. La comprobación visual sigue pendiente.
+Las secciones siguientes documentan la vinculación
 previa y la decisión anterior, sustituida por la petición de preparar la integración.
 
 ## Especificación y plan previo

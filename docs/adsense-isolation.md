@@ -40,13 +40,16 @@ aceptación de nuevas condiciones o información personal, interviene el titular
 - Mensaje «CineForge - consentimiento» guardado como borrador: español e inglés,
   No consentir activado en todas las regiones, optimización automática desactivada,
   sin logotipo obligatorio, asociado a la portada y su política de privacidad.
-- Pendiente: publicar y comprobar el mensaje de Google. El navegador lateral dejó
-  de estar disponible antes de ese paso. El cargador queda desactivado mediante
-  data-adsense-ready="false"; no contacta con Google ni muestra el hueco del anuncio.
+- El titular confirma que el mensaje está «Publicado». Se habilita el cargador
+  mediante data-adsense-ready="true" en la portada y la política de privacidad.
+  La política no incluye un bloque de anuncios, solo controles de consentimiento.
+  El código de Google se carga únicamente tras verificar el borrado de la clave
+  antigua. No se ha podido comprobar visualmente el mensaje publicado porque
+  el control del navegador sigue sin estar disponible en este chat.
 - La aprobación del sitio también continúa pendiente de Google.
 - 48 pruebas Node aprobadas y build/artefactos verificados sin credenciales.
 
-Para activar: publicar el mensaje de consentimiento, comprobarlo con las
-herramientas oficiales de Google y cambiar data-adsense-ready a true en la portada.
-No confundir ese interruptor con la aprobación externa del sitio. Las nuevas
+Pendiente de comprobación visual: abrir la portada con
+`?fc=alwaysshow&fctype=gdpr` y verificar consentimiento, rechazo y retirada.
+No confundir la habilitación del código con la aprobación externa del sitio. Las nuevas
 versiones del editor se publican mediante Sites siguiendo sites/isolated-studio/README.md.

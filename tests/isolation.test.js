@@ -34,6 +34,18 @@ test('el cargador no contacta con Google si la limpieza no se ha confirmado',asy
  let appends=0;
  vm.runInNewContext(script,{window:{cineforgeStorageClean:true},document:{querySelector(){return null;},documentElement:{dataset:{adsenseReady:'false'}},head:{append(){appends++;}}}});
  assert.equal(appends,0);
+ for(const hasSlot of [false,true]){
+  let loaded;const slot=hasSlot?{}:null,ad={hidden:true};
+  const context={window:{cineforgeStorageClean:true},MutationObserver:class{observe(){}},document:{
+   documentElement:{dataset:{adsenseReady:'true'}},
+   querySelector(selector){return selector==='.adsbygoogle'?slot:selector==='.advertisement'?ad:null;},
+   createElement(){return {};},head:{append(script){loaded=script;}}
+  }};
+  vm.runInNewContext(script,context);
+  assert.equal(loaded.src,'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4434840104092492');
+  loaded.onload();assert.equal(context.window.adsbygoogle?.length||0,hasSlot?1:0);
+  if(hasSlot)assert.equal(ad.hidden,false);
+ }
  const index=await readFile(new URL('../sites/adsense-root/index.html',import.meta.url),'utf8');
  assert.ok(index.indexOf('storage-cleanup.js')<index.indexOf('adsense.js'));
  assert.ok(!index.includes('src="https://pagead2.'));

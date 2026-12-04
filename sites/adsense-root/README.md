@@ -19,10 +19,13 @@ Do not add API-key entry fields or editor functionality to this origin.
 Publish index.html, privacy.html, storage-cleanup.js, adsense.js, ads.txt and
 .nojekyll together. The Google consent message points to /privacy.html.
 
-The loader is deliberately disabled (`data-adsense-ready="false"`). The European
-consent message is saved as a draft in AdSense; publish it and verify it before
-setting that attribute to true. Only then does the slot become visible and the
-loader contact Google. Google site approval remains a separate requirement.
+The owner confirmed the European consent message is published. The loader is
+enabled (`data-adsense-ready="true"`) on the homepage and privacy page, after
+verified removal of the old BYOK configuration. The privacy page has no ad slot;
+the Google code there provides consent controls. Google site approval remains a
+separate requirement. Live consent rendering has not been checked because browser
+control is unavailable in the current chat. Set the attribute to false to suspend
+loading Google code without affecting the isolated editor.
 
 Maintained in `sites/adsense-root/` in the CineForge repository. Published from
 the root of `main` in `robertofalcongonzalez.github.io` using GitHub Pages.
