@@ -4,6 +4,7 @@
 > La Fase 1 sustituye el backend de generación y el inicio de sesión ChatGPT por
 > BYOK directo desde navegador. Banner y limpieza de exclusiones: [PUBLIC-LAUNCH-PHASE-2.md](./PUBLIC-LAUNCH-PHASE-2.md). Las secciones originales siguientes documentan
 > la implementación local previa.
+> Build y publicación Pages: [PUBLIC-LAUNCH-PHASE-3.md](./PUBLIC-LAUNCH-PHASE-3.md).
 
 ## Solicitud y decisiones
 

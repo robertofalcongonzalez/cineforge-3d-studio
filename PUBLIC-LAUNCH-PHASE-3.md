@@ -26,11 +26,11 @@
 ## Plan y tareas previas al código
 
 1. [x] Comprobar cuenta, nombre disponible y acciones oficiales actuales de GitHub.
-2. [ ] Generar paquete estático cerrado y validador de contenido/rutas/secretos.
-3. [ ] Crear workflow Pages y comprobar build/pruebas/subruta local.
-4. [ ] Revisar copia publicable; crear repositorio nuevo y habilitar Pages.
-5. [ ] Añadir URL real al banner, publicar código y verificar Actions y web real.
-6. [ ] Documentar evidencia, revisar cambios y commits, detenerse antes de Fase 4.
+2. [x] Generar paquete estático cerrado y validador de contenido/rutas/secretos.
+3. [x] Crear workflow Pages y comprobar build/pruebas/subruta local.
+4. [x] Revisar copia publicable; crear repositorio nuevo y habilitar Pages.
+5. [x] Añadir URL real al banner, publicar código y verificar Actions y web real.
+6. [x] Documentar evidencia, revisar cambios y commits, detenerse antes de Fase 4.
 
 ## Fuentes
 
@@ -42,4 +42,50 @@
 
 ## Resultado
 
-Pendiente de implementación y verificación.
+Fase 3 implementada, publicada y verificada.
+
+- Repositorio: https://github.com/robertofalcongonzalez/cineforge-3d-studio
+- Web: https://robertofalcongonzalez.github.io/cineforge-3d-studio/
+- Ejecución verificada: https://github.com/robertofalcongonzalez/cineforge-3d-studio/actions/runs/47317554188
+- 45 pruebas Node aprobadas localmente y en Linux de GitHub. npm ci, build y
+  verificación del artefacto correctos. Nueve archivos públicos, sin referencias
+  localhost/127.0.0.1, antiguo backend, rutas del ordenador ni posibles claves.
+- El primer intento compiló y subió correctamente el artefacto, pero el paso de
+  despliegue no lo encontró dentro del mismo trabajo. Se separaron build y deploy
+  mediante needs: build. El despliegue corregido finalizó correctamente.
+- Edge/Playwright local bajo /cineforge-3d-studio/ y contra la URL pública real,
+  en 1536×1080 y 390×844: demo, reproducción, ambas cámaras, edición de bloques,
+  copia JSON, importación/exportación de proyecto y ZIP de skill verificados.
+- Los nueve recursos públicos devuelven HTTP 200, incluidos los archivos ocultos
+  de la skill. Cero errores JavaScript/consola, respuestas fallidas, solicitudes
+  externas a la web o desbordamiento horizontal en las comprobaciones.
+- Banner con cuatro URL reales; GitHub añadido tras crear el repositorio.
+- Copia pública revisada: 70 archivos de texto/código iniciales (sin claves,
+  cachés, sesiones, builds ni archivos de Game); historial independiente. La
+  evidencia de esta fase se añade después de verificar el despliegue real.
+- Capturas locales y públicas inspeccionadas en working/phase3/. No se usaron
+  claves reales ni cuota de ningún proveedor de IA.
+
+Archivos de implementación: build.mjs, package.json,
+.github/workflows/deploy.yml, scripts/verify-pages.mjs y el enlace en index.html.
+Pruebas de publicación: tests/pages.test.js. Evidencia: phase3-verification.json.
+
+## Continuidad de publicación
+
+El código de trabajo sigue en marketing/cineforge-3d-studio dentro de Game.
+El clon independiente con origin público y rama main está en
+working/github/cineforge-3d-studio (ignorado por Game). Las futuras modificaciones
+se deben revisar y copiar únicamente desde CineForge a ese clon antes de hacer
+commit/push allí. No cambiar el remoto ni publicar el repositorio padre Game.
+El workflow se ejecuta en cada push a main, incluyendo cambios de documentación.
+
+Comandos reproducibles:
+
+```text
+npm test
+npm run build
+npm run verify:pages
+```
+
+README de portafolio y su GIF de cabecera siguen pendientes de la Fase 4.
+No se ha redactado esa fase sin confirmación.
