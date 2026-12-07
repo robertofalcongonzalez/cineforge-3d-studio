@@ -12,3 +12,12 @@
 .community-copy{display:grid;gap:4px}.community-copy strong{font:15px Georgia,serif;color:#c9bea9;font-weight:400}.community-copy span{font-size:10px;color:#8fa1a8}
 .community-banner nav{display:flex;flex-wrap:wrap;gap:6px 16px}.community-banner a{padding:5px 0;font-size:11px;color:#c8b181;text-underline-offset:4px}.community-banner a:hover{text-decoration:underline;color:#e2c28b}
 @media(max-width:760px){.community-banner{padding:13px 14px;gap:10px}.community-banner nav{width:100%;gap:6px 20px}}
+
+/* Hosted studio: side ad rails (wide screens only) */
+.ad-rail{position:fixed;top:0;bottom:0;width:172px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;background:#0d1216;z-index:5}
+.ad-rail[hidden]{display:none}
+.ad-left{left:0;border-right:1px solid #1f2a31}.ad-right{right:0;border-left:1px solid #1f2a31}
+.ad-label{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#6b7a84}
+.ad-rail .adsbygoogle{display:block;width:160px;height:600px}
+html.ads-on body{padding-left:172px;padding-right:172px}
+.cloud-account{display:grid;gap:8px;margin-bottom:8px}

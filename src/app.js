@@ -1,6 +1,8 @@
 import {editAction} from './timeline.js';
 import {setupAuthUI} from './auth-ui.js';
 import {AIClient} from './ai-client.js';
+import {CloudAIClient,detectCloud} from './cloud-ai-client.js';
+import {setupAds} from './studio-ads.js';
 import {aiContext,applyScenePlan} from './ai-contract.js';
 import {deleteAsset,validateBlueprint} from './visual-program.js';
 import {VisualEngine} from './engine.js';
@@ -10,7 +12,11 @@ import {EXAMPLES,exampleCopy} from './examples.js';
 import {validateProject,validateScript,emptyScript,castFor} from './contract.js';
 import {download,saveJSON,zipFiles,compositeFrame,recordScene} from './exports.js';
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ai=new AIClient();let aiOperation=null,undoDeletion=null,editingAssetId=null;
+// The hosted build (AWS) keeps keys on the server; local dev keeps browser-only BYOK.
+const CLOUD=typeof __CINEFORGE_CLOUD__!=='undefined'&&__CINEFORGE_CLOUD__;
+if(CLOUD){try{localStorage.removeItem('cineforge.byok.v1');}catch{}}
+const ai=CLOUD?new CloudAIClient(await detectCloud()):new AIClient();
+if(CLOUD)setupAds();let aiOperation=null,undoDeletion=null,editingAssetId=null;
 const STORAGE='cineforge.projects.v1';let projects=[],loadWarning='';
 try{const raw=localStorage.getItem(STORAGE);if(raw){const parsed=JSON.parse(raw);if(!Array.isArray(parsed)||!parsed.length||parsed.some(p=>validateProject(p).length))throw new Error('Datos guardados inválidos');projects=parsed;}}catch(e){loadWarning='No se pudieron abrir los datos locales. Puedes importar una copia JSON; no se han sobrescrito.';}
 if(!projects.length)projects=[starterProject()];let activeId=projects[0].id,sceneId=projects[0].scenes[0].id,selectedInstance=null,recording=false,cancelRecording=false,currentTab='characters';

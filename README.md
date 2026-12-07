@@ -1,17 +1,13 @@
 # CineForge 3D Studio
 
-Public homepage source: [pt-BR landing](./sites/adsense-root/index.html).
-The landing includes a textual tutorial, FAQ and legal pages, with advertising
-disabled. See [verified project description](./docs/PROJECT_DESCRIPTION.md) and
-[landing implementation and checks](./docs/landing-plan.md).
 
 **Direct a 3D scene from text, refine its timeline, and play it in your browser.**
 
 CineForge is a Three.js previs and scene-direction tool built around validated JSON. It combines illustrated characters and procedural 3D sets with timed acting, a director camera, and an editable script. Try the included scene immediately, or connect your own AI provider to generate characters, props, and scene plans.
 
-**[Open the live demo](https://cineforge-studio.robertofalcon-social.chatgpt.site/)** · [Source code](https://github.com/robertofalcongonzalez/cineforge-3d-studio) · [Build & deployment](https://github.com/robertofalcongonzalez/cineforge-3d-studio/actions/workflows/deploy.yml)
+**Live studio: hosted on AWS (see [deployment](./docs/aws-studio.md))** · [Source code](https://github.com/robertofalcongonzalez/cineforge-3d-studio) · [Build & deployment](https://github.com/robertofalcongonzalez/cineforge-3d-studio/actions/workflows/deploy.yml)
 
-[![CineForge Demo](./docs/demo.gif)](https://cineforge-studio.robertofalcon-social.chatgpt.site/)
+[![CineForge Demo](./docs/demo.gif)](./docs/aws-studio.md)
 
 *A real Demo-mode capture: directed scene playback, free-camera orbit, and timeline editing. [Static preview](./docs/demo.png).*
 
@@ -33,7 +29,7 @@ Playback, editing, JSON, and exports work without a key or AI requests. The loca
 4. Use **Estudio BYOK** to create or redesign assets and direct scenes from text. **Probar conexión** makes an explicit API request and consumes provider quota.
 5. Select **Borrar clave** to remove the saved configuration and return to Demo mode.
 
-The selected provider configuration is stored only in `localStorage` for this browser and the isolated editor origin. Advertising scripts are confined to the separate [project homepage](https://robertofalcongonzalez.github.io/). The old editor address removes its saved BYOK configuration and offers individual project downloads for import into the new editor; enter API keys again there. API calls go directly from the browser to the chosen provider. Stored API configuration is excluded from project JSON and skill ZIP exports. Provider billing, model access, quota, and browser-request permissions apply. Claude accounts must permit direct browser requests.
+In the hosted studio you sign in with Google and save your provider key once; it is stored encrypted with AWS KMS on the server and never returns to the browser. The session is an HttpOnly cookie, so page scripts (including the side ads) cannot read it. The local preview (`npm start`) keeps browser-only BYOK with no ads.
 
 ## Architecture
 
@@ -58,7 +54,7 @@ The local parser produces ScriptIR from a fixed vocabulary. AI adapters translat
 | [Three.js engine](./src/engine.js), [acting](./src/acting.js), and [camera](./src/camera.js) | Procedural scene construction, animation, director playback, and free-camera inspection. |
 | [Exports](./src/exports.js) | Project JSON, agent-skill ZIP, PNG frames, and WebM recordings. |
 
-The stack uses JavaScript ES modules, Three.js r128, esbuild, and locally compiled Tailwind CSS. The editor runs as a static application on its own Sites origin, separated from the advertising homepage on GitHub Pages; the optional local Node server only serves preview files.
+The stack uses JavaScript ES modules, Three.js r128, esbuild, and locally compiled Tailwind CSS. The hosted studio is a static site on S3 + CloudFront with a small Lambda API on the same domain (Cognito Google sign-in, DynamoDB, KMS).
 
 ## Work with Codex
 
@@ -85,12 +81,12 @@ Open [the local preview](http://127.0.0.1:5192/). Serve the app over HTTP rather
 ```sh
 npm test
 npm run build
-npm run verify:pages
+npm run verify:site
 ```
 
-The build preserves local preview bundles in `dist/`, produces the full isolated editor in `dist/editor/`, and prepares the old-address migration page in `dist/pages/`. The public package contains only HTML, JavaScript, CSS, `.nojekyll`, and the five downloadable skill files. Relative paths support the repository subpath on Pages.
+The build writes the local preview bundles to `dist/`, the publishable studio to `dist/site/` (checked by `npm run verify:site`), and the Lambda bundle to `dist/backend/`.
 
-The [isolated editor deployment guide](./sites/isolated-studio/README.md) preserves the existing Site identity. The [deployment workflow](./.github/workflows/deploy.yml) for the old GitHub Pages address runs on every push to `main` and can also be started manually. It installs dependencies, runs tests, builds and checks the package, then deploys it in a separate job. No AI-provider key is needed in GitHub Actions.
+See the [AWS deployment guide](./docs/aws-studio.md). The [workflow](./.github/workflows/deploy.yml) runs tests on every push and, once the AWS variables are set, deploys the studio and API from `main` with GitHub OIDC. No AWS or AI-provider key is stored in GitHub.
 
 The current suite includes 48 Node tests covering scene contracts, animation, provider adapters, and publication checks. Browser verification covers desktop/mobile layouts, the Pages subpath, playback, editing, imports, and exports. Provider responses in automated tests are simulated; live model behavior depends on the selected service.
 
