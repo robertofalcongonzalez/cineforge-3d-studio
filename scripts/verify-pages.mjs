@@ -2,7 +2,7 @@ import {readdir,readFile} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 const skill='.codex/skills/cineforge-director/';
-export const PAGES_FILES=Object.freeze(['index.html','studio.js','studio.css','.nojekyll',...['SKILL.md','references/script-ir.schema.json','references/example.json','references/visual-program.schema.json','references/scene-plan.schema.json'].map(name=>skill+name)]);
+export const PAGES_FILES=Object.freeze(['index.html','studio.js','studio.css','.nojekyll','fonts/Anton.ttf','fonts/Montserrat.ttf','fonts/OFL-Anton.txt','fonts/OFL-Montserrat.txt',...['SKILL.md','references/script-ir.schema.json','references/example.json','references/visual-program.schema.json','references/scene-plan.schema.json'].map(name=>skill+name)]);
 const secret=/(?:\bsk-(?:proj-|ant-)?[A-Za-z0-9_-]{16,}|\bAIza[A-Za-z0-9_-]{30,}|\bgh[pousr]_[A-Za-z0-9]{20,})/;
 export async function verifyPages(directory){
  const found=[];
@@ -17,7 +17,7 @@ export async function verifyPages(directory){
   }
  }
  await walk();
- if(found.length!==PAGES_FILES.length||found.some(file=>!PAGES_FILES.includes(file)))throw new Error('El artefacto Pages debe contener únicamente HTML, bundles y los cinco archivos de la skill.');
+ if(found.length!==PAGES_FILES.length||found.some(file=>!PAGES_FILES.includes(file)))throw new Error('El artefacto Pages debe contener únicamente HTML, bundles, fuentes y los cinco archivos de la skill.');
  for(const file of found){
   const text=await readFile(path.join(directory,file),'utf8');
   if(secret.test(text))throw new Error('Posible credencial en '+file+'; no se publicará.');

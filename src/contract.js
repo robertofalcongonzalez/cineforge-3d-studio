@@ -1,10 +1,12 @@
 import {validateBlueprint,validateSetDesign} from './visual-program.js';
+import {validateLighting} from './lighting-settings.js';
+import {validateComic} from './comic-contract.js';
 export const ENGINE='CineForge-ThreeJS-v1';
 export const ENVIRONMENTS=['studio','meadow','night','desert'];
-export const ACTIONS=['hold_object','swipe_device','look_at','raise_eyebrow','point_at','explain','shrug','walk','dig'];
+export const ACTIONS=['hold_object','swipe_device','look_at','raise_eyebrow','point_at','explain','shrug','walk','dig','react'];
 export const MOVEMENTS=['dolly_in','dolly_out','pan_follow','static_breath'];
 export const SHOTS=['wide','medium','medium_close_up','close_up'];
-export const actionFields={hold_object:['prop'],swipe_device:['prop','count'],look_at:['target'],raise_eyebrow:['intensity'],point_at:['target'],explain:['intensity'],shrug:['intensity'],walk:['to'],dig:['prop','count','intensity']};
+export const actionFields={hold_object:['prop'],swipe_device:['prop','count'],look_at:['target'],raise_eyebrow:['intensity'],point_at:['target'],explain:['intensity'],shrug:['intensity'],walk:['to'],dig:['prop','count','intensity'],react:['intensity']};
 const plain=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const finite=x=>typeof x==='number'&&Number.isFinite(x);
 const text=x=>typeof x==='string'&&x.trim().length>0&&x.length<=20000;
@@ -65,6 +67,8 @@ export function validateProject(p){
   if(!plain(s)||!text(s.id)||!text(s.title)||!ENVIRONMENTS.includes(s.environment)||!finite(s.duration)||s.duration<1||s.duration>300||typeof s.prompt!=='string'||s.prompt.length>20000||!Array.isArray(s.instances)||s.instances.length>64){e.push('Escena inválida.');continue;}
   if(sceneIds.has(s.id))e.push('ID de escena duplicado.');sceneIds.add(s.id);
   if(s.setDesign)e.push(...validateSetDesign(s.setDesign));
+  e.push(...validateLighting(s.lighting));
+  e.push(...validateComic(s.comic));
   const instanceIds=new Set(),assetIds=new Set();for(const i of s.instances){
    if(!plain(i)||!text(i.id)||!['character','object'].includes(i.type)||!(i.type==='character'?p.characters:p.objects).some(a=>a.id===i.assetId)||!['x','y','z','rotY'].every(k=>finite(i[k])&&Math.abs(i[k])<=(k==='rotY'?360:20)))e.push('Instancia inválida.');
    else{if(instanceIds.has(i.id)||assetIds.has(i.assetId))e.push('Instancias duplicadas en escena.');instanceIds.add(i.id);assetIds.add(i.assetId);}

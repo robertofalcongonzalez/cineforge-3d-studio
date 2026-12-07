@@ -517,6 +517,50 @@
                 "maximum": 1
               }
             }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "start",
+              "duration",
+              "actor",
+              "action"
+            ],
+            "properties": {
+              "start": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 300
+              },
+              "duration": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 300
+              },
+              "actor": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 20000
+              },
+              "action": {
+                "type": "string",
+                "const": "react"
+              },
+              "dialogue": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1,
+                "maxLength": 20000
+              },
+              "intensity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            }
           }
         ]
       }

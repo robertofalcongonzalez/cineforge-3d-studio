@@ -525,7 +525,8 @@
                   "explain",
                   "shrug",
                   "walk",
-                  "dig"
+                  "dig",
+                  "react"
                 ]
               },
               "dialogue": {

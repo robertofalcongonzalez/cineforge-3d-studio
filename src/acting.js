@@ -22,6 +22,7 @@ export class ActingLibrary{
     case 'raise_eyebrow':p.browRight=.85*w;p.head+=.07*w;break;
     case 'point_at':{const target=targetPosition(e.target),sign=target?Math.sign(target[0]-p.position[0])||1:1;const hand=sign<0?'handL':'handR';if(hand==='handR'&&p.prop){p.handL=p.handL.map((v,i)=>mix(v,[-.54,1.42][i],w));}else p[hand]=p[hand].map((v,i)=>mix(v,[sign*.60,1.45][i],w));p.point=w;p.gaze=sign*.055*w;p.head=-sign*.04*w;break;}
     case 'explain':p.handL=[mix(-.3,-.5,w),mix(.85,1.18+.07*Math.sin(u*Math.PI*4),w)];if(!p.prop)p.handR=[mix(.25,.52,w),mix(.86,1.24+.07*Math.sin(u*Math.PI*4+1),w)];p.palm=w;p.head+=Math.sin(u*Math.PI*4)*.045*w;break;
+    case 'react':p.surprise=Math.max(p.surprise,w);p.brow=Math.max(p.brow,.9*w);p.lift+=.015*w;p.head+=.025*w;break;
     case 'shrug':p.handL=[mix(-.3,-.53,w),mix(.85,1.23,w)];if(!p.prop)p.handR=[mix(.25,.53,w),mix(.86,1.23,w)];p.lift+=.04*w;p.head=-.12*w;p.brow=.65*w;p.palm=w;break;
     case 'dig':{const stroke=.5-.5*Math.cos(u*Math.PI*2*(e.count||2));p.body=-.28*stroke*w;p.handR=p.handR.map((v,i)=>mix(v,[.38+.18*stroke,.94-.15*stroke][i],w));p.propAngle=(-.5+.8*stroke)*w;p.handL=p.handL.map((v,i)=>mix(v,[p.handR[0]-.30*Math.sin(p.propAngle),p.handR[1]+.30*Math.cos(p.propAngle)][i],w));p.head=.08*w;p.dirt=Math.max(0,wave)*w;break;}
    }

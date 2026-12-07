@@ -32,6 +32,7 @@ export class PromptCompiler{
    if(/encoge|hombros|shrug/.test(s))actions.push('shrug');
    if(/camina|andar|caminha/.test(s))actions.push('walk');
    if(/excava|cava|cavar|dig/.test(s))actions.push('dig');
+   if(/sorprend|asombr|asusta|susto|surpre|assust|espant/.test(s))actions.push('react');
    if(!actions.length){warnings.push(`No interpretado: ${original}`);continue;}
    let at=explicitStart?Number(explicitStart[1]):cursors.get(actor)||0;
    for(const action of actions){

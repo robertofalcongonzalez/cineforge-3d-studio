@@ -2,47 +2,22 @@ import * as THREE from 'three';
 import {painted,random} from './textures.js';
 import {parseAppearance,propKind} from './model.js';
 import {createActor} from './actor-illustrated.js';
-import {bodyPoint} from './acting.js';
+import {createVolumeActor} from './actor-volume.js';
 import {addProgramParts} from './program-renderer.js';
 export function box(g,w,h,d,m,x=0,y=0,z=0){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;g.add(o);return o;}
 function sphere(g,r,m,x,y,z,sx=1,sy=1,sz=1){const o=new THREE.Mesh(new THREE.SphereGeometry(r,20,16),m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=true;g.add(o);return o;}
 export const material=(color,kind='cloth',seed=3)=>new THREE.MeshStandardMaterial({map:painted(color,kind,seed),roughness:.94});
 function cylinder(g,rt,rb,h,m,x=0,y=0,z=0){const o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,16),m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;g.add(o);return o;}
-function lineMesh(g,m){const o=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,1,8),m);o.castShadow=true;g.add(o);return (a,b)=>{const av=new THREE.Vector3(...a),bv=new THREE.Vector3(...b),delta=bv.clone().sub(av);o.position.copy(av.add(bv).multiplyScalar(.5));o.scale.y=delta.length();o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),delta.normalize());};}
-export function makeCharacter(asset,parent){
+export function makeCharacter(asset,parent,lighting,comic){
  const a=parseAppearance(asset);
  if(asset.style!=='volume'){
-  const actor=createActor(a.template,parent,a);
+  const actor=createActor(a.template,parent,{...a,glowColor:comic?.toon?null:lighting?.color,toon:comic?.toon});
   actor.mesh.customDepthMaterial=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map:actor.mesh.material.map,alphaTest:.1});
   return {...actor,apply(p,t){return actor.draw(t,{pose:p,talking:p.talking});}};
  }
- const root=new THREE.Group();parent.add(root);const body=new THREE.Group();root.add(body);
- const cloth=material(a.armor&&!a.generated?'#89959b':a.color),ink=new THREE.MeshStandardMaterial({color:a.ink||'#292a34',roughness:1}),skin=new THREE.MeshStandardMaterial({color:a.skin||'#f2e4cf',roughness:1});
- cylinder(body,.24,.29,.61,cloth,0,1.02);sphere(body,.055,new THREE.MeshStandardMaterial({color:'#d6bc73'}),.14,1.14,.24);
- const head=new THREE.Group();head.position.y=1.74;body.add(head);sphere(head,.34,skin,0,0,0,1,1.06,.90);
- const hair=new THREE.Mesh(new THREE.SphereGeometry(.345,20,12,0,Math.PI*2,0,Math.PI*.45),new THREE.MeshStandardMaterial({color:a.hair}));hair.position.y=.035;hair.visible=a.hairStyle!=='bald';head.add(hair);
- if(a.hairStyle==='long')sphere(head,.34,material(a.hair),0,-.08,-.15,1.1,1.5,.5);
- if(a.beard)sphere(head,.23,material(a.hair),0,-.19,.12,1,.7,.8);
- if(a.outfit==='robe')cylinder(body,.27,.38,.6,cloth,0,.55);
- if(a.outfit==='jacket'){box(body,.03,.55,.03,ink,0,1.02,.28);for(const x of [-.15,.15])box(body,.1,.1,.025,ink,x,.96,.28);}
- const eyes=[-.12,.12].map(x=>sphere(head,.027,ink,x,.015,.292,1,1.35,.45));const brows=[-.12,.12].map(x=>box(head,.13,.022,.015,ink,x,.12,.29));
- const mouth=box(head,.1,.018,.018,ink,0,-.14,.29);
- if(a.glasses){for(const x of [-.12,.12]){const ring=new THREE.Mesh(new THREE.TorusGeometry(.085,.009,6,20),ink);ring.position.set(x,.016,.309);head.add(ring);}box(head,.08,.012,.02,ink,0,.03,.31);}
- if(a.cape){const cape=box(body,.65,.83,.035,material(a.capeColor||'#7c485b'),0,.95,-.22);cape.rotation.x=.12;}
- if(a.hat==='helmet')sphere(head,.37,material(a.hatColor||'#8899a3','metal'),0,.19,0,1,.6,1);
- if(a.hat==='hat'){const hat=material(a.hatColor||'#70503a');cylinder(head,.37,.37,.035,hat,0,.30);cylinder(head,.25,.28,.23,hat,0,.42);}
- if(a.hat==='crown'){const gold=material(a.hatColor||'#d5b361','metal');cylinder(head,.33,.33,.1,gold,0,.32);for(const x of [-.25,0,.25])box(head,.07,.16,.045,gold,x,.43,.22);}
- const limbs=Array.from({length:8},()=>lineMesh(root,ink));
- const chestAnchor=new THREE.Group(),leftAnchor=new THREE.Group(),rightAnchor=new THREE.Group();chestAnchor.position.y=1.02;body.add(chestAnchor);root.add(leftAnchor,rightAnchor);addProgramParts(asset.blueprint?.parts||[],root,{head,torso:chestAnchor,handL:leftAnchor,handR:rightAnchor});
- return {root,apply(p,t){
-  body.position.set(p.shift,p.lift,0);body.rotation.z=p.body;body.position.x+=.72*Math.sin(p.body);body.position.y+=.72*(1-Math.cos(p.body));head.rotation.z=p.head;head.rotation.y=p.gaze*4.5;
-  eyes.forEach(o=>{o.position.x=(o===eyes[0]?-.12:.12)+p.gaze;o.position.y=.015+(p.gazeY||0);o.scale.y=1.35*(1-.9*p.blink);});brows[0].position.y=.12+p.brow*.035;brows[1].position.y=.12+p.brow*.035+p.browRight*.06;brows[1].rotation.z=p.browRight*.18;mouth.scale.y=p.talking?1+Math.abs(Math.sin(t*20))*3:1;
-  for(const [i,sign,hand] of [[0,-1,p.handL],[2,1,p.handR]]){const s=bodyPoint(p,[sign*.24,1.24]),elbow=bodyPoint(p,[(sign*.24+hand[0])*.5+sign*.12,Math.min(1.24,hand[1])-.12]),h=bodyPoint(p,hand);limbs[i]([...s,.02],[...elbow,.08]);limbs[i+1]([...elbow,.08],[...h,.08]);}
-  for(const [i,sign,stride,lift] of [[4,-1,p.stride,p.legLiftL],[6,1,-p.stride,p.legLiftR]]){limbs[i]([sign*.13,.72,0],[sign*.18+stride*.5,.37+lift*.4,0]);limbs[i+1]([sign*.18+stride*.5,.37+lift*.4,0],[sign*.24+stride,.025+lift,.03]);}
-  for(const [anchor,point] of [[leftAnchor,p.handL],[rightAnchor,p.handR]]){const hand=bodyPoint(p,point);anchor.position.set(hand[0],hand[1],.08);anchor.rotation.z=p.body;}
-  return {handL:bodyPoint(p,p.handL),handR:bodyPoint(p,p.handR)};
- }};
+ return createVolumeActor(asset,parent,a);
 }
+
 function catScreen(){const c=document.createElement('canvas');c.width=256;c.height=384;const x=c.getContext('2d');x.fillStyle='#18344b';x.fillRect(0,0,256,384);x.fillStyle='#82b4c0';x.beginPath();x.ellipse(128,173,94,113,0,0,Math.PI*2);x.fill();x.strokeStyle='#e2eadd';x.lineWidth=10;x.stroke();x.fillStyle='#bf8a55';x.beginPath();x.moveTo(65,203);x.lineTo(64,98);x.lineTo(109,126);x.lineTo(150,126);x.lineTo(190,98);x.lineTo(193,203);x.closePath();x.fill();x.fillStyle='#292938';for(const px of [98,157]){x.beginPath();x.ellipse(px,174,8,13,0,0,Math.PI*2);x.fill();}x.fillStyle='#dddcc9';x.fillRect(78,285,100,60);x.fillStyle='#d1b96e';x.fillRect(96,302,21,21);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t;}
 export function makeProp(asset,parent){
  const root=new THREE.Group();parent.add(root);const kind=asset.blueprint?.baseProp||propKind(asset.prompt+' '+asset.name);if(kind==='custom'){addProgramParts(asset.blueprint.parts,root);return {root,kind};}const wood=material('#a2835d','floor',8),metal=material('#8199a0','metal',10),dark=material('#293e49','metal',9);
