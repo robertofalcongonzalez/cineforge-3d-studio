@@ -12,7 +12,7 @@ async function fixture(t){
  return directory;
 }
 test('Pages permite solo archivos públicos conocidos y rutas relativas a cualquier subcarpeta',async t=>{
- const dir=await fixture(t),report=await verifyPages(dir);assert.equal(report.files.length,9);assert.equal(report.relativePaths,true);
+ const dir=await fixture(t),report=await verifyPages(dir);assert.equal(report.files.length,PAGES_FILES.length);assert.equal(report.relativePaths,true);
  await writeFile(path.join(dir,'index.html'),'<script src="/studio.js"></script>');await assert.rejects(()=>verifyPages(dir),/Ruta de HTML/);
 });
 test('Pages impide publicar archivos de configuración o un artefacto incompleto',async t=>{

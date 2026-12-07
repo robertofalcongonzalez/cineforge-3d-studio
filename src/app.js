@@ -6,6 +6,7 @@ import {deleteAsset,validateBlueprint} from './visual-program.js';
 import {VisualEngine} from './engine.js';
 import {PromptCompiler} from './compiler.js';
 import {starterProject,newScene,id,parseAppearance,propKind} from './model.js';
+import {EXAMPLES,exampleCopy} from './examples.js';
 import {validateProject,validateScript,emptyScript,castFor} from './contract.js';
 import {download,saveJSON,zipFiles,compositeFrame,recordScene} from './exports.js';
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -97,6 +98,9 @@ $('#record').onclick=async()=>{
 function nameDialog(title,initial,submit){const dialog=$('#name-dialog');$('#dialog-title').textContent=title;$('#dialog-name').value=initial;dialog.onclose=()=>{if(dialog.returnValue==='ok'){const value=$('#dialog-name').value.trim();if(value)submit(value);}};dialog.showModal();$('#dialog-name').focus();}
 $('#new-project').onclick=()=>nameDialog('Nuevo proyecto','Mi cortometraje',name=>{const p={version:1,id:id('project'),name,characters:[],objects:[],scenes:[newScene()]};projects.push(p);activeId=p.id;sceneId=p.scenes[0].id;selectedInstance=null;persist();loadScene();message('Proyecto creado. Empieza por añadir personajes.');});
 $('#rename-project').onclick=()=>nameDialog('Renombrar proyecto',project().name,name=>{project().name=name;persist();renderProjects();});
+{const menu=document.querySelector('#example-projects');if(menu){menu.innerHTML=EXAMPLES.map(e=>`<button class="quiet-button" data-example="${escape(e.key)}">${escape(e.label)}</button>`).join('');
+ menu.onclick=ev=>{const key=ev.target.closest('[data-example]')?.dataset.example;if(!key)return;const data=exampleCopy(key);const errors=validateProject(data);if(errors.length){message('No se abrió el ejemplo: '+errors[0],'error');return;}
+  data.id=id('project');projects.push(data);activeId=data.id;sceneId=data.scenes[0].id;selectedInstance=null;persist();loadScene();message('Ejemplo abierto como copia independiente.');};}}
 $('#project-select').onchange=()=>{activeId=$('#project-select').value;sceneId=project().scenes[0].id;selectedInstance=null;loadScene();};
 $('#export-project').onclick=()=>saveJSON(project(),'cineforge-project.json');
 function readJSON(mode){const input=$('#file-input');input.value='';input.onchange=async()=>{try{const file=input.files[0];if(!file)return;if(file.size>10000000)throw new Error('El JSON supera el límite de 10 MB.');const data=JSON.parse(await file.text());if(mode==='project'){const errors=validateProject(data);if(errors.length)throw new Error(errors.join('\n'));data.id=id('project');projects.push(data);activeId=data.id;sceneId=data.scenes[0].id;selectedInstance=null;persist();loadScene();message('Proyecto importado como copia independiente.');}else{$('#ir-editor').value=JSON.stringify(data,null,2);$('#apply-ir').click();}}catch(e){message('No se importó: '+e.message,'error');}};input.click();}
