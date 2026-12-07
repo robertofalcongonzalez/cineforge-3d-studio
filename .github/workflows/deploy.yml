@@ -1,4 +1,4 @@
-name: Deploy CineForge to GitHub Pages
+name: Deploy CineForge to AWS
 
 on:
   push:
@@ -7,15 +7,14 @@ on:
 
 permissions:
   contents: read
-  pages: write
   id-token: write
 
 concurrency:
-  group: pages
+  group: aws-deploy
   cancel-in-progress: false
 
 jobs:
-  build:
+  test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
@@ -28,26 +27,12 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
-      - run: npm run verify:pages
-      - uses: actions/configure-pages@v6.0.0
-      - uses: actions/upload-pages-artifact@v5.0.0
-        with:
-          path: dist/pages
-          include-hidden-files: true
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy
-        id: deployment
-        uses: actions/deploy-pages@v5.0.1
+      - run: npm run verify:site
 
-  editor-aws:
-    # Publishes the isolated editor (dist/editor) to S3 + CloudFront. Skipped until the
-    # repository variables from infra/aws-editor.yml outputs are set.
+  deploy:
+    # Publishes the studio (dist/site) to S3 + CloudFront and the API to Lambda. Skipped
+    # until the repository variables from infra/aws-studio.yml outputs are set.
+    needs: test
     if: ${{ vars.AWS_DEPLOY_ROLE_ARN != '' }}
     runs-on: ubuntu-latest
     steps:
@@ -65,11 +50,16 @@ jobs:
         with:
           role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
           aws-region: ${{ vars.AWS_REGION }}
-      - name: Upload editor
+      - name: Upload studio
         env:
-          BUCKET: ${{ vars.AWS_EDITOR_BUCKET }}
+          BUCKET: ${{ vars.AWS_SITE_BUCKET }}
         run: |
-          aws s3 sync dist/editor "s3://$BUCKET" --delete --exclude "*.html" --cache-control "public,max-age=300"
-          aws s3 sync dist/editor "s3://$BUCKET" --delete --exclude "*" --include "*.html" --cache-control "no-cache"
+          aws s3 sync dist/site "s3://$BUCKET" --delete --exclude "*.html" --cache-control "public,max-age=300"
+          aws s3 sync dist/site "s3://$BUCKET" --delete --exclude "*" --include "*.html" --cache-control "no-cache"
+      - name: Update API
+        run: |
+          cd dist/backend && zip -q -X api.zip index.mjs
+          aws lambda update-function-code --function-name "${{ vars.AWS_API_FUNCTION }}" --zip-file fileb://api.zip >/dev/null
+          aws lambda wait function-updated --function-name "${{ vars.AWS_API_FUNCTION }}"
       - name: Invalidate CloudFront
-        run: aws cloudfront create-invalidation --distribution-id "${{ vars.AWS_EDITOR_DISTRIBUTION_ID }}" --paths "/*"
+        run: aws cloudfront create-invalidation --distribution-id "${{ vars.AWS_DISTRIBUTION_ID }}" --paths "/*"
